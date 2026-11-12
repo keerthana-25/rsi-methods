@@ -1,0 +1,41 @@
+
+========================================================================
+A1. SO-RSI demo: is the success rate caused by the diagnostics?
+========================================================================
+Line that decides SO-RSI outcome: outcome = "success" if random.random() < 0.5 else "failure"
+Line that decides Naive outcome:  outcome = "success" if random.random() < 0.3 else "failure"
+SO-RSI WITH diagnostics   : 0.499 success rate over 5000 attempts
+SO-RSI WITHOUT diagnostics: 0.501 success rate over 5000 attempts
+=> Finding: the +20 pt gap is hard-coded (0.5 vs 0.3); removing every diagnostic does not change it. The demo cannot support the claim that diagnostics cause the improvement.
+
+========================================================================
+A2. SO-RSI demo: recurrence detector on a brand-new detector
+========================================================================
+Anomalies for the FIRST trace ever seen: ['recurrence']
+=> Finding: monitor_trace() appends the trace before _detect_recurrence() scans history, so every failure matches itself -> 'recurrence' fires on any first failure. This is why 11-18 of 20 attempts trigger diagnostics instead of the 3-5 the lab README expects.
+
+========================================================================
+A3. SO-RSI demo: opposing-edit detector on an obvious reversal
+========================================================================
+Anomalies for 'add regularization' then 'remove regularization': ['recurrence']
+=> Finding: _detect_opposing_edits compares the new trace with trace_history[-1], which is the new trace itself (already appended). A real reversal is therefore missed (only 'recurrence' fires, from bug A2).
+
+========================================================================
+B1. Budget RSI demo: where does the 88% cost reduction come from?
+========================================================================
+['print("\\nCost reduction: ~88%")']
+=> Finding: it is a printed constant, not a measurement. The paper itself (arXiv:2610.29121, Sec. budget) matches checker evaluations across all methods (8,496 HumanEval+, 9,280 Polyglot) and reports no wall-clock saving.
+
+========================================================================
+B2. Budget RSI demo: is HuxleyGodelSelector ever used?
+========================================================================
+HuxleyGodelSelector instantiated in the demo flow: False
+=> Finding: the HGM baseline the paper compares against is defined but never run.
+
+========================================================================
+B3. Budget RSI demo: headline stability across 200 seeds
+========================================================================
+Readout pick vs random-average : mean +112.5%  (sd 49.4)
+Parent-rate pick vs random-avg : mean +38.0%  (sd 65.5)
+=> Finding: the generator makes the label a noisy LINEAR function of exactly the scorer's inputs (parent_rate*10 + 2*sum(features)), so a linear scorer is guaranteed to win. That demonstrates least squares, not the paper's claim that a readout fit on real diffs ranks real edits.
+   Also: the paper's eight coordinates are a random projection of a diff EMBEDDING, not the eight named counts (lines added, files changed, ...) listed in lab 10.04.

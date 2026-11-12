@@ -1,0 +1,210 @@
+[
+ {
+  "wf_version": 0,
+  "id": "INV-01",
+  "symptom": "no_parse",
+  "component": "extractor",
+  "triggered_by": [
+   "mismatch"
+  ],
+  "question": "why does 'no_parse' keep failing?",
+  "hypotheses": [
+   "preprocess.case_handling=move_to_level_stage",
+   "extractor.case_insensitive_regex=True",
+   "timestamp.date_order=per_format",
+   "extractor.service_pattern=\\S+?"
+  ],
+  "probes": [
+   {
+    "round": 1,
+    "probe": "stage_replay",
+    "fix_counts": {
+     "preprocess.lowercase_line=False": 67,
+     "preprocess.strip_ansi=False": 0,
+     "preprocess.strip_ws=False": 0,
+     "preprocess.case_handling=move_to_level_stage": 67
+    },
+    "supports": "preprocess.lowercase_line=False + preprocess.case_handling=move_to_level_stage"
+   },
+   {
+    "round": 2,
+    "probe": "isolation_check",
+    "best": "preprocess.lowercase_line=False",
+    "net": 130
+   }
+  ],
+  "refuted": [],
+  "next_check": "isolation_check",
+  "candidate": "preprocess.lowercase_line=False",
+  "status": "monitoring",
+  "opened_round": 1
+ },
+ {
+  "wf_version": 2,
+  "id": "INV-02",
+  "symptom": "ts",
+  "component": "timestamp",
+  "triggered_by": [
+   "opposing"
+  ],
+  "question": "why does 'ts' keep failing?",
+  "hypotheses": [
+   "timestamp.tz_mode=per_line",
+   "timestamp.tz_mode=fixed:0",
+   "timestamp.date_order=per_format",
+   "timestamp.date_order=dmy"
+  ],
+  "probes": [
+   {
+    "round": 6,
+    "probe": "residual_analysis",
+    "residual_kinds": {
+     "offset -330min": 108,
+     "day_month_swap@java": 6,
+     "offset -630min": 5,
+     "offset -270min": 3,
+     "day_month_swap@usdate": 2,
+     "day_month_swap@json": 1
+    }
+   },
+   {
+    "round": 7,
+    "probe": "isolation_check",
+    "best": "timestamp.tz_mode=per_line",
+    "net": 120
+   }
+  ],
+  "refuted": [],
+  "next_check": "isolation_check",
+  "candidate": "timestamp.tz_mode=per_line",
+  "status": "monitoring",
+  "opened_round": 6
+ },
+ {
+  "wf_version": 4,
+  "id": "INV-03",
+  "symptom": "level",
+  "component": "level",
+  "triggered_by": [
+   "mismatch"
+  ],
+  "question": "why does 'level' keep failing?",
+  "hypotheses": [
+   "level.uppercase_levels=True",
+   "level.alias=('WARNING', 'WARN')",
+   "level.alias=('WRN', 'WARN')",
+   "level.alias=('W', 'WARN')",
+   "level.alias=('ERR', 'ERROR')",
+   "level.alias=('E', 'ERROR')",
+   "level.alias=('SEVERE', 'ERROR')"
+  ],
+  "probes": [
+   {
+    "round": 10,
+    "probe": "alias_scan",
+    "unmapped_tokens": {
+     "I->INFO": 17,
+     "E->ERROR": 12,
+     "W->WARN": 11,
+     "WARNING->WARN": 10,
+     "WRN->WARN": 7,
+     "INF->INFO": 5
+    }
+   },
+   {
+    "round": 11,
+    "probe": "isolation_check",
+    "best": "level.uppercase_levels=True + level.alias=('E', 'ERROR') + level.alias=('INF', 'INFO') + level.alias=('WARNING', 'WARN') + level.alias=('W', 'WARN') + level.alias=('ERR', 'ERROR') + level.alias=('WRN', 'WARN') + level.alias=('I', 'INFO') + level.alias=('FINE', 'DEBUG') + level.alias=('D', 'DEBUG') + level.alias=('DBG', 'DEBUG')",
+    "net": 107
+   }
+  ],
+  "refuted": [],
+  "next_check": "isolation_check",
+  "candidate": "level.uppercase_levels=True + level.alias=('E', 'ERROR') + level.alias=('INF', 'INFO') + level.alias=('WARNING', 'WARN') + level.alias=('W', 'WARN') + level.alias=('ERR', 'ERROR') + level.alias=('WRN', 'WARN') + level.alias=('I', 'INFO') + level.alias=('FINE', 'DEBUG') + level.alias=('D', 'DEBUG') + level.alias=('DBG', 'DEBUG')",
+  "status": "monitoring",
+  "opened_round": 10
+ },
+ {
+  "wf_version": 5,
+  "id": "INV-04",
+  "symptom": "latency_ms",
+  "component": "unit",
+  "triggered_by": [
+   "mismatch"
+  ],
+  "question": "why does 'latency_ms' keep failing?",
+  "hypotheses": [
+   "unit.unit_mode=suffix",
+   "unit.unit_mode=fixed:s",
+   "unit.unit_mode=fixed:us"
+  ],
+  "probes": [
+   {
+    "round": 14,
+    "probe": "unit_ratio",
+    "ratios": {
+     "1000.0": 26,
+     "0.001": 9,
+     "0.002": 1
+    }
+   },
+   {
+    "round": 15,
+    "probe": "isolation_check",
+    "best": "unit.unit_mode=suffix",
+    "net": 36
+   }
+  ],
+  "refuted": [],
+  "next_check": "isolation_check",
+  "candidate": "unit.unit_mode=suffix",
+  "status": "monitoring",
+  "opened_round": 14
+ },
+ {
+  "wf_version": 6,
+  "id": "INV-05",
+  "symptom": "no_parse",
+  "component": "extractor",
+  "triggered_by": [
+   "mismatch"
+  ],
+  "question": "why does 'no_parse' keep failing?",
+  "hypotheses": [
+   "preprocess.case_handling=move_to_level_stage",
+   "extractor.case_insensitive_regex=True",
+   "timestamp.date_order=per_format",
+   "extractor.service_pattern=\\S+?"
+  ],
+  "probes": [
+   {
+    "round": 18,
+    "probe": "stage_replay",
+    "fix_counts": {
+     "preprocess.lowercase_line=True": 0,
+     "preprocess.strip_ansi=False": 0,
+     "preprocess.strip_ws=False": 0
+    },
+    "supports": []
+   },
+   {
+    "round": 19,
+    "probe": "exception_trace",
+    "messages": {
+     "java | ValueError: time data <..> does not match format <..>": 10
+    }
+   },
+   {
+    "round": 20,
+    "probe": "isolation_check",
+    "best": "timestamp.date_order=per_format",
+    "net": 40
+   }
+  ],
+  "refuted": [],
+  "next_check": "isolation_check",
+  "candidate": "timestamp.date_order=per_format",
+  "status": "monitoring",
+  "opened_round": 18
+ }
+]

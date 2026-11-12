@@ -1,0 +1,53 @@
+========================================================================
+SELF-HPO on LogSmith  (arXiv:2610.22791 loop, laptop substitutions)
+========================================================================
+train=600 test=300 shifted-test=300 templates=19 seeds=5
+  done Base                         (0s)
+  done RLVR (policy-only)           (10s)
+  done Self-Harness (harness-only)  (12s)
+  done Self-HPO                     (22s)
+
+Resolve rate (%), greedy pass@1, mean ± SD over seeds   [paper Table format]
+  method                                test   shifted mix   pass@4 test
+  Base                            0.9 ±  1.0    1.7 ±  2.0    7.3 ±  1.5
+  RLVR (policy-only)             21.5 ±  2.0   28.7 ±  0.9   22.1 ±  1.4
+  Self-Harness (harness-only)    17.9 ±  6.3   21.3 ± 12.1   42.6 ± 12.6
+  Self-HPO                       63.7 ± 20.6   69.8 ± 16.6   65.9 ± 22.2
+
+Synergy check (test): joint gain +62.8 vs policy-only +20.6 + harness-only +17.0 = +37.6
+
+Self-HPO seed 0 — alternation log
+  round 1 H-step on 300 tasks; policy failure categories {'validator': 89, 'uppercase_levels': 68, 'aliases': 68, 'strip_ansi': 31, 'retries': 16, 'strip_ws': 6}
+        candidate {'uppercase_levels': True, 'aliases': True}  search-set resolve 0.093
+        candidate {'strip_ansi': True, 'retries': 1}  search-set resolve 0.017
+        candidate {'uppercase_levels': True, 'validator': True}  search-set resolve 0.027
+        candidate {'strip_ansi': True, 'aliases': True}  search-set resolve 0.073
+        candidate {'aliases': True}  search-set resolve 0.093
+        candidate {'aliases': True}  search-set resolve 0.093
+        kept harness: {'strip_ansi': False, 'strip_ws': False, 'uppercase_levels': True, 'aliases': True, 'validator': False, 'retries': 0}
+  round 1 P-step: 50 GRPO updates, zero-variance groups dropped 163, never-resolved (hard) tasks -> next search set: 52
+  round 2 H-step on 52 tasks; policy failure categories {}
+        candidate {'strip_ansi': True, 'strip_ws': True}  search-set resolve 0.635
+        candidate {'retries': 1}  search-set resolve 0.692
+        candidate {'strip_ansi': True, 'uppercase_levels': False}  search-set resolve 0.519
+        candidate {'validator': True}  search-set resolve 0.692
+        candidate {'uppercase_levels': False, 'validator': True}  search-set resolve 0.577
+        candidate {'strip_ansi': True, 'aliases': False}  search-set resolve 0.154
+        kept harness: {'strip_ansi': False, 'strip_ws': False, 'uppercase_levels': True, 'aliases': True, 'validator': False, 'retries': 0}
+  round 2 P-step: 50 GRPO updates, zero-variance groups dropped 77, never-resolved (hard) tasks -> next search set: 23
+
+Self-Harness seed 0 log
+  H-step 1: {'validator': 77, 'uppercase_levels': 59, 'aliases': 59, 'strip_ws': 10, 'strip_ansi': 40, 'retries': 21} -> harness {'strip_ansi': False, 'strip_ws': False, 'uppercase_levels': False, 'aliases': True, 'validator': True, 'retries': 0}
+  H-step 2: {'strip_ansi': 71, 'retries': 109, 'validator': 13, 'strip_ws': 17, 'uppercase_levels': 10, 'aliases': 10} -> harness {'strip_ansi': False, 'strip_ws': False, 'uppercase_levels': False, 'aliases': True, 'validator': True, 'retries': 2}
+
+RLVR seed 0 log
+  P-step 100 updates under seed harness (zero-variance groups dropped: 1361)
+
+Final harnesses (Self-HPO, per seed):
+   {'uppercase_levels': True, 'aliases': True}
+   {'uppercase_levels': True, 'aliases': True, 'retries': 2}
+   {'aliases': True, 'retries': 2}
+   {'strip_ws': True, 'aliases': True, 'retries': 2}
+   {'strip_ansi': True, 'uppercase_levels': True}
+
+wall time 22s

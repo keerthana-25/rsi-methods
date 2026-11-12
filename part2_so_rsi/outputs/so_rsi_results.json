@@ -1,0 +1,463 @@
+{
+ "results": {
+  "Naive RSI": [
+   44.0,
+   53.0,
+   46.33333333333333,
+   0.0,
+   45.33333333333333,
+   45.33333333333333,
+   41.0,
+   66.66666666666666,
+   47.333333333333336,
+   49.666666666666664
+  ],
+  "SO-RSI": [
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "SO-RSI w/o executable probes": [
+   92.33333333333333,
+   86.33333333333333,
+   100.0,
+   95.0,
+   97.33333333333334,
+   92.0,
+   56.333333333333336,
+   64.33333333333333,
+   95.0,
+   83.33333333333334
+  ],
+  "SO-RSI w/o persistent memory": [
+   44.0,
+   48.333333333333336,
+   43.333333333333336,
+   0.0,
+   45.33333333333333,
+   45.33333333333333,
+   41.0,
+   42.0,
+   38.0,
+   40.0
+  ]
+ },
+ "behaviour": {
+  "Naive RSI": [
+   {
+    "recurrence": 4,
+    "opposing": 19,
+    "mismatch": 27,
+    "zero_progress": 32,
+    "labels": {
+     "F": 40
+    }
+   },
+   {
+    "recurrence": 18,
+    "opposing": 3,
+    "mismatch": 25,
+    "zero_progress": 28,
+    "labels": {
+     "F": 40
+    }
+   },
+   {
+    "recurrence": 11,
+    "opposing": 16,
+    "mismatch": 32,
+    "zero_progress": 32,
+    "labels": {
+     "F": 40
+    }
+   },
+   {
+    "recurrence": 26,
+    "opposing": 7,
+    "mismatch": 32,
+    "zero_progress": 35,
+    "labels": {
+     "F": 40
+    }
+   },
+   {
+    "recurrence": 9,
+    "opposing": 15,
+    "mismatch": 32,
+    "zero_progress": 31,
+    "labels": {
+     "F": 40
+    }
+   },
+   {
+    "recurrence": 5,
+    "opposing": 15,
+    "mismatch": 26,
+    "zero_progress": 30,
+    "labels": {
+     "F": 40
+    }
+   },
+   {
+    "recurrence": 9,
+    "opposing": 15,
+    "mismatch": 30,
+    "zero_progress": 31,
+    "labels": {
+     "F": 40
+    }
+   },
+   {
+    "recurrence": 13,
+    "opposing": 8,
+    "mismatch": 30,
+    "zero_progress": 29,
+    "labels": {
+     "F": 40
+    }
+   },
+   {
+    "recurrence": 16,
+    "opposing": 12,
+    "mismatch": 32,
+    "zero_progress": 32,
+    "labels": {
+     "F": 40
+    }
+   },
+   {
+    "recurrence": 13,
+    "opposing": 6,
+    "mismatch": 29,
+    "zero_progress": 30,
+    "labels": {
+     "F": 40
+    }
+   }
+  ],
+  "SO-RSI": [
+   {
+    "recurrence": 0,
+    "opposing": 1,
+    "mismatch": 4,
+    "zero_progress": 4,
+    "labels": {
+     "F": 6,
+     "I": 11,
+     "G": 5
+    }
+   },
+   {
+    "recurrence": 0,
+    "opposing": 1,
+    "mismatch": 4,
+    "zero_progress": 5,
+    "labels": {
+     "F": 6,
+     "I": 11,
+     "G": 5
+    }
+   },
+   {
+    "recurrence": 0,
+    "opposing": 1,
+    "mismatch": 5,
+    "zero_progress": 5,
+    "labels": {
+     "F": 10,
+     "I": 11,
+     "G": 5
+    }
+   },
+   {
+    "recurrence": 0,
+    "opposing": 0,
+    "mismatch": 4,
+    "zero_progress": 4,
+    "labels": {
+     "F": 7,
+     "I": 9,
+     "G": 4
+    }
+   },
+   {
+    "recurrence": 0,
+    "opposing": 1,
+    "mismatch": 4,
+    "zero_progress": 4,
+    "labels": {
+     "F": 7,
+     "I": 9,
+     "G": 4
+    }
+   },
+   {
+    "recurrence": 0,
+    "opposing": 1,
+    "mismatch": 4,
+    "zero_progress": 5,
+    "labels": {
+     "F": 6,
+     "I": 11,
+     "G": 5
+    }
+   },
+   {
+    "recurrence": 0,
+    "opposing": 0,
+    "mismatch": 5,
+    "zero_progress": 4,
+    "labels": {
+     "F": 8,
+     "I": 11,
+     "G": 5
+    }
+   },
+   {
+    "recurrence": 0,
+    "opposing": 0,
+    "mismatch": 5,
+    "zero_progress": 5,
+    "labels": {
+     "F": 7,
+     "I": 11,
+     "G": 5
+    }
+   },
+   {
+    "recurrence": 0,
+    "opposing": 0,
+    "mismatch": 5,
+    "zero_progress": 5,
+    "labels": {
+     "F": 7,
+     "I": 11,
+     "G": 5
+    }
+   },
+   {
+    "recurrence": 0,
+    "opposing": 0,
+    "mismatch": 5,
+    "zero_progress": 4,
+    "labels": {
+     "F": 7,
+     "I": 11,
+     "G": 5
+    }
+   }
+  ],
+  "SO-RSI w/o executable probes": [
+   {
+    "recurrence": 15,
+    "opposing": 1,
+    "mismatch": 27,
+    "zero_progress": 25,
+    "labels": {
+     "F": 22,
+     "H": 18
+    }
+   },
+   {
+    "recurrence": 16,
+    "opposing": 1,
+    "mismatch": 27,
+    "zero_progress": 25,
+    "labels": {
+     "F": 24,
+     "H": 16
+    }
+   },
+   {
+    "recurrence": 10,
+    "opposing": 0,
+    "mismatch": 23,
+    "zero_progress": 21,
+    "labels": {
+     "F": 22,
+     "H": 17
+    }
+   },
+   {
+    "recurrence": 11,
+    "opposing": 0,
+    "mismatch": 26,
+    "zero_progress": 26,
+    "labels": {
+     "F": 23,
+     "H": 17
+    }
+   },
+   {
+    "recurrence": 14,
+    "opposing": 0,
+    "mismatch": 25,
+    "zero_progress": 23,
+    "labels": {
+     "F": 24,
+     "H": 16
+    }
+   },
+   {
+    "recurrence": 16,
+    "opposing": 0,
+    "mismatch": 28,
+    "zero_progress": 26,
+    "labels": {
+     "F": 22,
+     "H": 18
+    }
+   },
+   {
+    "recurrence": 17,
+    "opposing": 0,
+    "mismatch": 28,
+    "zero_progress": 29,
+    "labels": {
+     "F": 24,
+     "H": 16
+    }
+   },
+   {
+    "recurrence": 19,
+    "opposing": 0,
+    "mismatch": 28,
+    "zero_progress": 27,
+    "labels": {
+     "F": 28,
+     "H": 12
+    }
+   },
+   {
+    "recurrence": 16,
+    "opposing": 0,
+    "mismatch": 26,
+    "zero_progress": 24,
+    "labels": {
+     "F": 21,
+     "H": 19
+    }
+   },
+   {
+    "recurrence": 19,
+    "opposing": 1,
+    "mismatch": 27,
+    "zero_progress": 27,
+    "labels": {
+     "F": 27,
+     "H": 13
+    }
+   }
+  ],
+  "SO-RSI w/o persistent memory": [
+   {
+    "recurrence": 4,
+    "opposing": 7,
+    "mismatch": 12,
+    "zero_progress": 17,
+    "labels": {
+     "F": 25,
+     "I": 15
+    }
+   },
+   {
+    "recurrence": 7,
+    "opposing": 3,
+    "mismatch": 13,
+    "zero_progress": 17,
+    "labels": {
+     "F": 27,
+     "I": 13
+    }
+   },
+   {
+    "recurrence": 11,
+    "opposing": 4,
+    "mismatch": 17,
+    "zero_progress": 17,
+    "labels": {
+     "F": 24,
+     "I": 16
+    }
+   },
+   {
+    "recurrence": 9,
+    "opposing": 7,
+    "mismatch": 15,
+    "zero_progress": 18,
+    "labels": {
+     "F": 23,
+     "I": 17
+    }
+   },
+   {
+    "recurrence": 9,
+    "opposing": 1,
+    "mismatch": 16,
+    "zero_progress": 15,
+    "labels": {
+     "F": 24,
+     "I": 16
+    }
+   },
+   {
+    "recurrence": 5,
+    "opposing": 4,
+    "mismatch": 12,
+    "zero_progress": 16,
+    "labels": {
+     "F": 26,
+     "I": 14
+    }
+   },
+   {
+    "recurrence": 9,
+    "opposing": 2,
+    "mismatch": 15,
+    "zero_progress": 16,
+    "labels": {
+     "F": 25,
+     "I": 15
+    }
+   },
+   {
+    "recurrence": 3,
+    "opposing": 8,
+    "mismatch": 17,
+    "zero_progress": 17,
+    "labels": {
+     "F": 23,
+     "I": 17
+    }
+   },
+   {
+    "recurrence": 14,
+    "opposing": 2,
+    "mismatch": 18,
+    "zero_progress": 18,
+    "labels": {
+     "F": 23,
+     "I": 17
+    }
+   },
+   {
+    "recurrence": 10,
+    "opposing": 2,
+    "mismatch": 16,
+    "zero_progress": 18,
+    "labels": {
+     "F": 25,
+     "I": 15
+    }
+   }
+  ]
+ },
+ "initial": 0.0
+}

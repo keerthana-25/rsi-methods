@@ -1,0 +1,30 @@
+parent solves 10.0% of 200 eval tasks; 300 proposed edits; 10% help, 9% hurt, 80% neutral
+
+Step A — lab recipe: 10 edits, evaluate 3, score 7
+   score +0.000   true gain +0.000   add rule json_c at 1
+   score +0.000   true gain +0.000   add rule json_a at 1
+   score +0.000   true gain +0.000   add rule klog_b at 1
+   score +0.000   true gain +0.000   DEFAULT_YEAR=2026
+   score +0.000   true gain +0.000   alias INF->INFO
+   score +0.000   true gain +0.000   add rule ansi_a at 0
+   score +0.000   true gain +0.000   move rule json_b 1->0
+   picked gain +0.000 | random-pick expected +0.000 | best available +0.000
+
+Step B — scorer quality vs number of labelled edits (200 repeats each)
+      n  Spearman  pick gain   random   oracle
+      3      0.15     -0.003   +0.000   +0.116
+      5      0.16     +0.001   +0.001   +0.118
+     10      0.28     +0.008   +0.001   +0.117
+     20      0.41     +0.017   +0.000   +0.115
+     50      0.51     +0.018   +0.001   +0.116
+    100      0.49     +0.019   +0.001   +0.113
+
+Ridge coefficients on all 300 edits (features standardised by nothing; units differ):
+   rules_removed            -0.0396
+   rules_added              -0.0395
+   regex_chars_added/100    +0.0382
+   flag_changes             +0.0319
+   rules_reordered          -0.0238
+   lines_deleted            -0.0035
+   lines_added              -0.0013
+   alias_lines_added        +0.0009

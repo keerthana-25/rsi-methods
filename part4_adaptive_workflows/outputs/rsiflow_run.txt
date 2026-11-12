@@ -1,0 +1,14 @@
+========================================================================
+Lab 10.13 — RSIFlow-style meta-agent routing improvement steps
+========================================================================
+  meta-agent (bottleneck profile x learned step success)   19.8 ±  2.7   routing rule:70% alias:14% flag:16% order:0%
+  fixed round-robin workflow                               21.0 ±  8.9   routing rule:25% alias:25% flag:25% order:25%
+  random routing                                           25.2 ±  7.2   routing rule:28% alias:26% flag:22% order:24%
+
+seed 0 meta-agent learned step success posteriors (mean):
+  rule_step   0.05  (from 40 tries)
+  alias_step  0.25  (from 10 tries)
+  flag_step   0.08  (from 10 tries)
+  order_step  0.50  (from 0 tries)
+
+budget: 20 cycles x 3 evaluations = 60 per run for every method

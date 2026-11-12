@@ -1,0 +1,34 @@
+========================================================================
+Lab 10.15 — RSI-Index
+========================================================================
+README formula on README example : -0.50   (README says 0.5 -> sign error)
+gap-closed formula, same example : +0.50
+
+5-benchmark synthetic scenario (illustrative numbers I chose; not from any paper)
+  SWE-style repair      17.7 ->  50.3   raw + 32.6 pts   gap closed +0.40
+  math (AIME-style)     40.0 ->  56.7   raw + 16.7 pts   gap closed +0.28
+  log parsing           12.0 ->  70.0   raw + 58.0 pts   gap closed +0.66
+  tool use              61.0 ->  66.0   raw +  5.0 pts   gap closed +0.13
+  near-ceiling QA       92.0 ->  90.0   raw + -2.0 pts   gap closed -0.25
+  RSI-Index = +0.242   (raw-point mean +22.1)
+  note: the near-ceiling regression (-2 pts) costs -0.25 of index, more than its raw size suggests
+
+My three methods, one benchmark each (means from saved results)
+  Budget RSI: full readout    13.0 ->  23.5   gap closed +0.121
+  Budget RSI: HGM             13.0 ->  51.2   gap closed +0.439
+  SO-RSI                       0.0 -> 100.0   gap closed +1.000
+  Naive RSI                    0.0 ->  43.9   gap closed +0.439
+  Self-HPO (test)              0.9 ->  63.7   gap closed +0.634
+  Self-HPO (shifted mix)       1.7 ->  69.8   gap closed +0.693
+
+Per-format RSI-Index (8 log formats as benchmarks, seed-0 artifacts re-run now)
+  format            SO-RSI       Naive RSI        Self-HPO
+  ansi         0-> 100 (+1.00)    0-> 100 (+1.00)   14-> 100 (+1.00)
+  java         0-> 100 (+1.00)    0->   0 (+0.00)    0-> 100 (+1.00)
+  json         0-> 100 (+1.00)    0->  13 (+0.13)    0-> 100 (+1.00)
+  klog         0-> 100 (+1.00)    0->   0 (+0.00)    0-> 100 (+1.00)
+  logfmt       0-> 100 (+1.00)    0->  72 (+0.72)    0->   0 (+0.00)
+  plain        0-> 100 (+1.00)    0-> 100 (+1.00)    3->   0 (-0.03)
+  syslog       0-> 100 (+1.00)    0->  61 (+0.61)    0-> 100 (+1.00)
+  usdate       0-> 100 (+1.00)    0->   0 (+0.00)    0->  35 (+0.35)
+  RSI-Index        SO-RSI +1.000   Naive +0.433   Self-HPO +0.666

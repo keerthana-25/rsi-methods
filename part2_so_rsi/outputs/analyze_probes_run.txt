@@ -1,0 +1,52 @@
+========================================================================
+Lab 10.07 — anomaly counts per run (mean over 10 runs, edit attempts only)
+========================================================================
+method                            recurrence  opposing  mismatch
+Naive RSI                               12.4      11.6      29.5
+SO-RSI                                   0.0       0.5       4.5
+SO-RSI w/o executable probes            15.3       0.3      26.5
+SO-RSI w/o persistent memory             8.1       4.0      15.1
+
+SO-RSI seed 0 — inquiry memory (persisted JSON records)
+
+INV-01  symptom=no_parse  triggered_by=['mismatch']  status=monitoring
+   question   : why does 'no_parse' keep failing?
+   hypotheses : ['preprocess.case_handling=move_to_level_stage', 'extractor.case_insensitive_regex=True', 'timestamp.date_order=per_format', 'extractor.service_pattern=\\S+?']
+   probe r01 stage_replay       {"fix_counts": {"preprocess.lowercase_line=False": 67, "preprocess.strip_ansi=False": 0, "preprocess.strip_ws=False": 0, "preprocess.case_handling=mov
+   probe r02 isolation_check    {"best": "preprocess.lowercase_line=False", "net": 130}
+   intervention (G): preprocess.lowercase_line=False   refuted: []
+
+INV-02  symptom=ts  triggered_by=['opposing']  status=monitoring
+   question   : why does 'ts' keep failing?
+   hypotheses : ['timestamp.tz_mode=per_line', 'timestamp.tz_mode=fixed:0', 'timestamp.date_order=per_format', 'timestamp.date_order=dmy']
+   probe r06 residual_analysis  {"residual_kinds": {"offset -330min": 108, "day_month_swap@java": 6, "offset -630min": 5, "offset -270min": 3, "day_month_swap@usdate": 2, "day_month_
+   probe r07 isolation_check    {"best": "timestamp.tz_mode=per_line", "net": 120}
+   intervention (G): timestamp.tz_mode=per_line   refuted: []
+
+INV-03  symptom=level  triggered_by=['mismatch']  status=monitoring
+   question   : why does 'level' keep failing?
+   hypotheses : ['level.uppercase_levels=True', "level.alias=('WARNING', 'WARN')", "level.alias=('WRN', 'WARN')", "level.alias=('W', 'WARN')", "level.alias=('ERR', 'ERROR')", "level.alias=('E', 'ERROR')", "level.alias=('SEVERE', 'ERROR')"]
+   probe r10 alias_scan         {"unmapped_tokens": {"I->INFO": 17, "E->ERROR": 12, "W->WARN": 11, "WARNING->WARN": 10, "WRN->WARN": 7, "INF->INFO": 5}}
+   probe r11 isolation_check    {"best": "level.uppercase_levels=True + level.alias=('E', 'ERROR') + level.alias=('INF', 'INFO') + level.alias=('WARNING', 'WARN') + level.alias=('W',
+   intervention (G): level.uppercase_levels=True + level.alias=('E', 'ERROR') + level.alias=('INF', 'INFO') + level.alias=('WARNING', 'WARN') + level.alias=('W', 'WARN') + level.alias=('ERR', 'ERROR') + level.alias=('WRN', 'WARN') + level.alias=('I', 'INFO') + level.alias=('FINE', 'DEBUG') + level.alias=('D', 'DEBUG') + level.alias=('DBG', 'DEBUG')   refuted: []
+
+INV-04  symptom=latency_ms  triggered_by=['mismatch']  status=monitoring
+   question   : why does 'latency_ms' keep failing?
+   hypotheses : ['unit.unit_mode=suffix', 'unit.unit_mode=fixed:s', 'unit.unit_mode=fixed:us']
+   probe r14 unit_ratio         {"ratios": {"1000.0": 26, "0.001": 9, "0.002": 1}}
+   probe r15 isolation_check    {"best": "unit.unit_mode=suffix", "net": 36}
+   intervention (G): unit.unit_mode=suffix   refuted: []
+
+INV-05  symptom=no_parse  triggered_by=['mismatch']  status=monitoring
+   question   : why does 'no_parse' keep failing?
+   hypotheses : ['preprocess.case_handling=move_to_level_stage', 'extractor.case_insensitive_regex=True', 'timestamp.date_order=per_format', 'extractor.service_pattern=\\S+?']
+   probe r18 stage_replay       {"fix_counts": {"preprocess.lowercase_line=True": 0, "preprocess.strip_ansi=False": 0, "preprocess.strip_ws=False": 0}, "supports": []}
+   probe r19 exception_trace    {"messages": {"java | ValueError: time data <..> does not match format <..>": 10}}
+   probe r20 isolation_check    {"best": "timestamp.date_order=per_format", "net": 40}
+   intervention (G): timestamp.date_order=per_format   refuted: []
+
+
+Anomaly type | what triggers it | probe launched | why the probe's recommendation addresses the root cause
+recurrence | same symptom targeted twice in a row, nothing fixed | stage_replay / residual_analysis / unit_ratio / alias_scan | cause sits in a different component than the symptom (e.g. lowercasing in preprocess shows up as a wrong *service*)
+opposing | a setting is moved back to a value already tried for the same symptom | residual_analysis -> isolation_check | no single global value can satisfy every line (per-line tz offsets, dd/mm vs mm/dd) -> needs a structural edit
+mismatch | the edit was predicted to fix >=1 targeted failure with no regressions, and did not | first probe for that symptom | the editor's model of the component is wrong; probing stops it from repeating the same bet

@@ -1,0 +1,52 @@
+========================================================================
+Lab 10.08 — SO-RSI applied to my own debugging session
+========================================================================
+
+Attempt 1: original: month/day/year, subtract server tz 8h
+   expected: passes   observed: 0/3 pass
+     BAD [03/11/2026 09:15:00.123]  want 2026-11-03T09:15:00Z  got 2026-03-11T17:15:00Z
+     BAD [25/12/2026 23:59:59.001]  want 2026-12-25T23:59:59Z  got ValueError
+     BAD [11/03/2026 00:00:01.500]  want 2026-03-11T00:00:01Z  got 2026-11-03T08:00:01Z
+
+Attempt 2: drop the 8h tz shift
+   expected: passes   observed: 0/3 pass
+     BAD [03/11/2026 09:15:00.123]  want 2026-11-03T09:15:00Z  got 2026-03-11T09:15:00Z
+     BAD [25/12/2026 23:59:59.001]  want 2026-12-25T23:59:59Z  got ValueError
+     BAD [11/03/2026 00:00:01.500]  want 2026-03-11T00:00:01Z  got 2026-11-03T00:00:01Z
+
+Attempt 3: put the 8h shift back but subtract instead
+   expected: passes   observed: 0/3 pass
+     BAD [03/11/2026 09:15:00.123]  want 2026-11-03T09:15:00Z  got 2026-03-11T01:15:00Z
+     BAD [25/12/2026 23:59:59.001]  want 2026-12-25T23:59:59Z  got ValueError
+     BAD [11/03/2026 00:00:01.500]  want 2026-03-11T00:00:01Z  got 2026-11-02T16:00:01Z
+
+Attempt 4: drop the tz shift again, strip the millis differently
+   expected: passes   observed: 0/3 pass
+     BAD [03/11/2026 09:15:00.123]  want 2026-11-03T09:15:00Z  got 2026-03-11T09:15:00Z
+     BAD [25/12/2026 23:59:59.001]  want 2026-12-25T23:59:59Z  got ValueError
+     BAD [11/03/2026 00:00:01.500]  want 2026-03-11T00:00:01Z  got 2026-11-03T00:00:01Z
+
+Attempt 5: evidence-guided: day/month order (after the probe below)
+   expected: passes   observed: 3/3 pass
+     ok  [03/11/2026 09:15:00.123]  want 2026-11-03T09:15:00Z  got 2026-11-03T09:15:00Z
+     ok  [25/12/2026 23:59:59.001]  want 2026-12-25T23:59:59Z  got 2026-12-25T23:59:59Z
+     ok  [11/03/2026 00:00:01.500]  want 2026-03-11T00:00:01Z  got 2026-03-11T00:00:01Z
+
+------------------------------------------------------------------------
+Retrospective anomaly scan over attempts 1-4 (the first-order phase)
+------------------------------------------------------------------------
+RECURRENCE  attempts 1->2: the same tests keep failing ['[03/11/2026 09:15:00.123]', '[25/12/2026 23:59:59.001]', '[11/03/2026 00:00:01.500]']
+RECURRENCE  attempts 2->3: the same tests keep failing ['[03/11/2026 09:15:00.123]', '[25/12/2026 23:59:59.001]', '[11/03/2026 00:00:01.500]']
+RECURRENCE  attempts 3->4: the same tests keep failing ['[03/11/2026 09:15:00.123]', '[25/12/2026 23:59:59.001]', '[11/03/2026 00:00:01.500]']
+OPPOSING    attempt 4 returns the tz shift to 0h (already tried)
+MISMATCH    attempt 1: expected all tests to pass, observed 0/3
+MISMATCH    attempt 2: expected all tests to pass, observed 0/3
+MISMATCH    attempt 3: expected all tests to pass, observed 0/3
+MISMATCH    attempt 4: expected all tests to pass, observed 0/3
+
+Diagnostic probe (residual analysis on attempt 2's outputs, no new code):
+   [03/11/2026 09:15:00.123]: residual -237 days, 0:00:00; day/month swap explains it: True
+   [25/12/2026 23:59:59.001]: crashed (ValueError) -> the parser rejects day=25 as a month
+   [11/03/2026 00:00:01.500]: residual 237 days, 0:00:00; day/month swap explains it: True
+Root cause: the timezone was never the problem (tests are UTC); the date ORDER is dd/mm.
+Attempts 1-4 thrashed on the tz symptom; attempt 5 is the evidence-guided fix and passes 3/3.

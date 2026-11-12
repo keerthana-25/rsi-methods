@@ -1,0 +1,208 @@
+======================================================================
+SECOND-ORDER RSI: DIAGNOSTIC INQUIRY BEFORE PATCHING
+Based on arXiv:2610.05701 (October 7, 2026)
+======================================================================
+
+----------------------------------------------------------------------
+NAIVE RSI (First-Order: Patch Symptoms)
+----------------------------------------------------------------------
+  Attempt 1: decrease learning rate -> failure
+  Attempt 2: increase learning rate -> failure
+  Attempt 3: add parameter X -> failure
+  Attempt 4: add parameter X -> failure
+  Attempt 5: decrease learning rate -> failure
+  Attempt 6: increase learning rate -> success
+  Attempt 7: remove regularization -> failure
+  Attempt 8: decrease learning rate -> success
+  Attempt 9: remove regularization -> failure
+  Attempt 10: decrease learning rate -> failure
+  Attempt 11: increase learning rate -> failure
+  Attempt 12: increase learning rate -> failure
+  Attempt 13: add regularization -> failure
+  Attempt 14: increase learning rate -> success
+  Attempt 15: increase learning rate -> success
+  Attempt 16: add regularization -> failure
+  Attempt 17: remove parameter Y -> failure
+  Attempt 18: increase learning rate -> failure
+  Attempt 19: add parameter X -> success
+  Attempt 20: remove parameter Y -> failure
+
+  Results: 5/20 successful (25.0%)
+
+----------------------------------------------------------------------
+SO-RSI (Second-Order: Investigate Root Causes)
+----------------------------------------------------------------------
+  Attempt 1: add regularization -> success
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 2: decrease learning rate -> failure
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 3: add parameter X -> failure
+  Attempt 4: add regularization -> success
+  ⚠️  Anomalies detected: ['recurrence', 'mismatch']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  🔍 Diagnostic: assumption_violation_probe
+     Finding: Expected outcome not achieved. Suggests incorrect model of the environment.
+     Recommendation: Update assumptions about environment or task dynamics.
+  Attempt 5: increase learning rate -> failure
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 6: decrease learning rate -> success
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 7: add regularization -> failure
+  ⚠️  Anomalies detected: ['recurrence', 'mismatch']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  🔍 Diagnostic: assumption_violation_probe
+     Finding: Expected outcome not achieved. Suggests incorrect model of the environment.
+     Recommendation: Update assumptions about environment or task dynamics.
+  Attempt 8: remove regularization -> failure
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 9: increase learning rate -> success
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 10: add parameter X -> failure
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 11: remove regularization -> failure
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 12: increase learning rate -> success
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 13: increase learning rate -> success
+  ⚠️  Anomalies detected: ['recurrence', 'mismatch']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  🔍 Diagnostic: assumption_violation_probe
+     Finding: Expected outcome not achieved. Suggests incorrect model of the environment.
+     Recommendation: Update assumptions about environment or task dynamics.
+  Attempt 14: add parameter X -> failure
+  ⚠️  Anomalies detected: ['recurrence', 'mismatch']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  🔍 Diagnostic: assumption_violation_probe
+     Finding: Expected outcome not achieved. Suggests incorrect model of the environment.
+     Recommendation: Update assumptions about environment or task dynamics.
+  Attempt 15: increase learning rate -> failure
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 16: add regularization -> failure
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 17: remove regularization -> success
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 18: decrease learning rate -> failure
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 19: add parameter X -> failure
+  ⚠️  Anomalies detected: ['recurrence']
+  🔍 Diagnostic: recurrence_mechanism_probe
+     Finding: Same structural issue addressed repeatedly without success. Suggests root cause not addressed.
+     Recommendation: Investigate underlying constraint or assumption causing the recurrence.
+  Attempt 20: remove regularization -> failure
+
+  Results: 7/20 successful (35.0%)
+  Diagnostics triggered: 18
+
+======================================================================
+COMPARISON
+======================================================================
+Naive RSI success rate:    25.0%
+SO-RSI success rate:       35.0%
+Improvement:               +10.0 percentage points
+
+SO-RSI detected 18 anomalies and ran diagnostics
+to understand root causes before attempting fixes.
+======================================================================
+
+======================================================================
+ANOMALY DETECTION DEMONSTRATION
+======================================================================
+
+Processing execution traces...
+
+⚠️  Trace 1: remove parameter Y -> failure
+   Anomalies: ['recurrence']
+   🔍 recurrence_mechanism_probe: Investigate underlying constraint or assumption causing the recurrence.
+
+⚠️  Trace 2: add parameter X -> failure
+   Anomalies: ['recurrence', 'mismatch']
+   🔍 recurrence_mechanism_probe: Investigate underlying constraint or assumption causing the recurrence.
+   🔍 assumption_violation_probe: Update assumptions about environment or task dynamics.
+
+⚠️  Trace 3: remove regularization -> failure
+   Anomalies: ['recurrence', 'mismatch']
+   🔍 recurrence_mechanism_probe: Investigate underlying constraint or assumption causing the recurrence.
+   🔍 assumption_violation_probe: Update assumptions about environment or task dynamics.
+
+⚠️  Trace 6: add parameter X -> success
+   Anomalies: ['recurrence']
+   🔍 recurrence_mechanism_probe: Investigate underlying constraint or assumption causing the recurrence.
+
+⚠️  Trace 8: add regularization -> failure
+   Anomalies: ['recurrence']
+   🔍 recurrence_mechanism_probe: Investigate underlying constraint or assumption causing the recurrence.
+
+⚠️  Trace 9: remove parameter Y -> success
+   Anomalies: ['recurrence']
+   🔍 recurrence_mechanism_probe: Investigate underlying constraint or assumption causing the recurrence.
+
+⚠️  Trace 10: remove regularization -> success
+   Anomalies: ['recurrence']
+   🔍 recurrence_mechanism_probe: Investigate underlying constraint or assumption causing the recurrence.
+
+⚠️  Trace 12: remove parameter Y -> failure
+   Anomalies: ['recurrence', 'mismatch']
+   🔍 recurrence_mechanism_probe: Investigate underlying constraint or assumption causing the recurrence.
+   🔍 assumption_violation_probe: Update assumptions about environment or task dynamics.
+
+⚠️  Trace 13: add regularization -> failure
+   Anomalies: ['recurrence']
+   🔍 recurrence_mechanism_probe: Investigate underlying constraint or assumption causing the recurrence.
+
+⚠️  Trace 15: add regularization -> success
+   Anomalies: ['recurrence']
+   🔍 recurrence_mechanism_probe: Investigate underlying constraint or assumption causing the recurrence.
+
+✅ Demo complete!
+
+Key takeaway: SO-RSI detects structural anomalies (recurrence,
+opposing edits, expectation mismatch) and runs diagnostic probes
+to understand root causes before applying patches, leading to
+systematic workflow edits instead of symptom-only fixes.

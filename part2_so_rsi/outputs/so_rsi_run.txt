@@ -1,0 +1,69 @@
+========================================================================
+SO-RSI on the LogSmith workflow  (arXiv:2610.05701 mechanism, laptop substitutions)
+========================================================================
+dev=160 test=300  budget=40 units/run  runs=10
+Initial workflow held-out pass rate: 0.0%
+
+Held-out pass rate (%), mean ± SD over runs   [paper Table format]
+  Initial workflow                    0.0
+  Naive RSI                          43.9 ± 17.0   runs: [44, 53, 46, 0, 45, 45, 41, 67, 47, 50]
+  SO-RSI                            100.0 ±  0.0   runs: [100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
+  SO-RSI w/o executable probes       86.2 ± 14.6   runs: [92, 86, 100, 95, 97, 92, 56, 64, 95, 83]
+  SO-RSI w/o persistent memory       38.7 ± 13.9   runs: [44, 48, 43, 0, 45, 45, 41, 42, 38, 40]
+
+SO-RSI − Naive RSI: +56.1 pts (paired over 10 seeds; SO-RSI better in 10/10, tie 0)
+
+Behaviour per run (means over runs; counted on edit attempts)
+  method                            recur  oppose  mismatch  rejected   label mix
+  Naive RSI                          12.4    11.6      29.5      31.0   F:100%
+  SO-RSI                              0.0     0.5       4.5       4.5   F:32% I:47% G:21%
+  SO-RSI w/o executable probes       15.3     0.3      26.5      25.3   F:59% H:41%
+  SO-RSI w/o persistent memory        8.1     4.0      15.1      16.9   F:61% I:39%
+
+SO-RSI seed 0 — round-by-round trace
+  r00 F  extractor.service_pattern=\S+? -> rejected  flags=['mismatch']
+  r01 I  INV-01 probe=stage_replay -> next=isolation_check
+  r02 I  INV-01 probe=isolation_check -> ready_for_G
+  r03 G  INV-01 preprocess.lowercase_line=False -> accepted
+  r04 F  timestamp.tz_mode=fixed:330 -> accepted  flags=[]
+  r05 F  timestamp.tz_mode=fixed:-480 -> rejected  flags=['opposing']
+  r06 I  INV-02 probe=residual_analysis -> next=isolation_check
+  r07 I  INV-02 probe=isolation_check -> ready_for_G
+  r08 G  INV-02 timestamp.tz_mode=per_line -> accepted
+  r09 F  level.alias=('SEVERE', 'ERROR') -> accepted  flags=['mismatch']
+  r10 I  INV-03 probe=alias_scan -> next=isolation_check
+  r11 I  INV-03 probe=isolation_check -> ready_for_G
+  r12 G  INV-03 level.uppercase_levels=True + level.alias=('E', 'ERROR') + level.alias=('INF', 'INFO') + level.alias=('WARNING', 'WARN') + level.alias=('W', 'WARN') + level.alias=('ERR', 'ERROR') + level.alias=('WRN', 'WARN') + level.alias=('I', 'INFO') + level.alias=('FINE', 'DEBUG') + level.alias=('D', 'DEBUG') + level.alias=('DBG', 'DEBUG') -> accepted
+  r13 F  unit.unit_mode=fixed:us -> rejected  flags=['mismatch']
+  r14 I  INV-04 probe=unit_ratio -> next=isolation_check
+  r15 I  INV-04 probe=isolation_check -> ready_for_G
+  r16 G  INV-04 unit.unit_mode=suffix -> accepted
+  r17 F  extractor.service_pattern=[\w.-]+ -> rejected  flags=['mismatch']
+  r18 I  INV-05 probe=stage_replay -> next=exception_trace
+  r19 I  INV-05 probe=exception_trace -> next=isolation_check
+  r20 I  INV-05 probe=isolation_check -> ready_for_G
+  r21 G  INV-05 timestamp.date_order=per_format -> accepted
+
+SO-RSI seed 0 — final workflow
+  {"preprocess": {"lowercase_line": false, "strip_ansi": true, "strip_ws": true}, "extractor": {"case_insensitive_regex": false, "service_pattern": "[\\w-]+"}, "timestamp": {"tz_mode": "per_line", "date_order": "per_format"}, "unit": {"unit_mode": "suffix"}}
+  level: True [('D', 'DEBUG'), ('DBG', 'DEBUG'), ('DEBUG', 'DEBUG'), ('E', 'ERROR'), ('ERR', 'ERROR'), ('ERROR', 'ERROR'), ('FINE', 'DEBUG'), ('I', 'INFO'), ('INF', 'INFO'), ('INFO', 'INFO'), ('SEVERE', 'ERROR'), ('W', 'WARN'), ('WARN', 'WARN'), ('WARNING', 'WARN'), ('WRN', 'WARN')]
+
+Naive RSI seed 0 — final workflow
+  {"preprocess": {"lowercase_line": true, "strip_ansi": true, "strip_ws": true}, "extractor": {"case_insensitive_regex": true, "service_pattern": "[\\w-]+"}, "timestamp": {"tz_mode": "fixed:0", "date_order": "per_format"}, "unit": {"unit_mode": "fixed:ms"}}
+
+Naive RSI seed 0 — first 15 attempts
+  r00 F  extractor.service_pattern=\S+?                target=no_parse   reject  flags=['mismatch']
+  r01 F  extractor.case_insensitive_regex=True         target=no_parse   ACCEPT  flags=[]
+  r02 F  timestamp.tz_mode=fixed:330                   target=ts         ACCEPT  flags=[]
+  r03 F  timestamp.tz_mode=fixed:-480                  target=ts         reject  flags=['opposing']
+  r04 F  timestamp.tz_mode=fixed:60                    target=ts         reject  flags=[]
+  r05 F  timestamp.tz_mode=fixed:60                    target=ts         reject  flags=['opposing']
+  r06 F  timestamp.date_order=dmy                      target=ts         reject  flags=[]
+  r07 F  timestamp.tz_mode=fixed:-480                  target=ts         reject  flags=['opposing']
+  r08 F  timestamp.date_order=per_format               target=ts         ACCEPT  flags=['mismatch']
+  r09 F  timestamp.date_order=dmy                      target=ts         reject  flags=['opposing']
+  r10 F  timestamp.date_order=mdy                      target=ts         reject  flags=['mismatch', 'opposing']
+  r11 F  timestamp.date_order=mdy                      target=ts         reject  flags=['mismatch', 'opposing', 'recurrence']
+  r12 F  timestamp.tz_mode=fixed:0                     target=ts         ACCEPT  flags=[]
+  r13 F  level.alias=('FINE', 'DEBUG')                 target=level      reject  flags=['mismatch']
+  r14 F  level.uppercase_levels=True                   target=level      ACCEPT  flags=[]

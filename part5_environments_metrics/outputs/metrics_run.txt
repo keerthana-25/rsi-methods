@@ -1,0 +1,21 @@
+========================================================================
+Lab 10.17 — metrics measured on my runs
+========================================================================
+
+1) Steering-split solve rate of the RETURNED node vs its held-out rate (48 nodes)
+   Spearman +0.98;  mean steering 34.8% vs held-out 30.8%  -> optimism after selection +4.0 pts
+
+2) Swarm diversity vs best dev score, full swarm, 10 seeds x 10 cycles
+   Spearman(diversity, best dev score) = -0.51 (diversity first rises with exploration, then falls when recombination copies the winners)
+
+3) Learnability p(1-p) of a task set under the policy after Self-HPO round 1 (stand-in for R2Orch)
+   random tasks (n=149)        mean p(1-p) 0.108; share with mixed outcomes 66%
+   'hard' never-resolved tasks (n=149) mean p(1-p) 0.021; share with mixed outcomes 15%
+   -> hard tasks are informative for HARNESS search (they expose failure modes) but give the
+      policy almost no RL signal: the two loops want different task sets.
+
+Metric | problem it solves | when useful | limitation (seen in my runs)
+Steering-split solve rate | cheap proxy to rank/return nodes without touching held-out | selection inside a search loop | optimistic after max-selection; 48 tasks is coarse
+RSI-Index | compares gains across benchmarks of different difficulty | summarising a system over many benchmarks | undefined at ceiling; small regressions near ceiling dominate
+Swarm diversity | detects premature convergence of a population | tuning recombination pressure | says nothing about quality; falls exactly when recombination works
+Recursive Learnability (p(1-p) stand-in) | picks tasks that give learning signal | curriculum for RL / self-play | hard tasks for one loop are useless tasks for the other

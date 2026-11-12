@@ -1,0 +1,46 @@
+========================================================================
+BUDGET RSI on LogSmith  (arXiv:2610.29121 protocol, laptop substitutions)
+========================================================================
+splits: fit=16 steering=48 held-out=100  runs=12
+run  0: root= 13 calib= 19 ablation= 19 readout= 19 named= 28 hgm= 44   (evals: readout 3888, hgm 3888, hgm expansions 80, cv rho -0.23)
+run  1: root= 13 calib= 22 ablation= 26 readout= 22 named= 28 hgm= 62   (evals: readout 3888, hgm 3888, hgm expansions 80, cv rho +0.21)
+run  2: root= 13 calib= 19 ablation= 19 readout= 28 named= 19 hgm= 52   (evals: readout 3888, hgm 3888, hgm expansions 80, cv rho -0.22)
+run  3: root= 13 calib= 19 ablation= 19 readout= 28 named= 28 hgm= 56   (evals: readout 3888, hgm 3888, hgm expansions 80, cv rho +0.20)
+run  4: root= 13 calib= 19 ablation= 19 readout= 19 named= 19 hgm= 56   (evals: readout 3888, hgm 3888, hgm expansions 80, cv rho +nan)
+run  5: root= 13 calib= 17 ablation= 26 readout= 26 named= 26 hgm= 41   (evals: readout 3888, hgm 3888, hgm expansions 80, cv rho +0.13)
+run  6: root= 13 calib= 13 ablation= 19 readout= 22 named= 37 hgm= 40   (evals: readout 3888, hgm 3888, hgm expansions 80, cv rho +0.06)
+run  7: root= 13 calib= 17 ablation= 17 readout= 17 named= 17 hgm= 46   (evals: readout 3888, hgm 3888, hgm expansions 80, cv rho +0.17)
+run  8: root= 13 calib= 22 ablation= 22 readout= 22 named= 39 hgm= 57   (evals: readout 3888, hgm 3888, hgm expansions 80, cv rho +0.18)
+run  9: root= 13 calib= 19 ablation= 19 readout= 31 named= 28 hgm= 46   (evals: readout 3888, hgm 3888, hgm expansions 80, cv rho -0.13)
+run 10: root= 13 calib= 22 ablation= 22 readout= 22 named= 28 hgm= 52   (evals: readout 3888, hgm 3888, hgm expansions 80, cv rho +0.35)
+run 11: root= 13 calib= 22 ablation= 28 readout= 26 named= 28 hgm= 62   (evals: readout 3888, hgm 3888, hgm expansions 80, cv rho +0.12)
+
+Held-out solve rate (%), mean ± SD over runs  [paper Table 1 format]
+  Root                                       13.0 ±  0.0
+  Calibration best                           19.2 ±  2.7
+  HGM                                        51.2 ±  7.7
+  HGM, 24 expansions (diagnostic, NOT matched)   26.5 ± 11.0
+  Parent-rate ablation                       21.2 ±  3.6
+  Full readout (diff embedding)              23.5 ±  4.3
+  Readout (8 named features, lab 10.04)      27.1 ±  6.6
+
+Paired differences (readout − baseline), bootstrap 95% CI:
+  vs Parent-rate ablation  : +2.25 pts  [-0.25, +5.08]
+  vs HGM                   : -27.67 pts  [-32.17, -23.00]
+
+4-fold CV Spearman of the full readout on calibration edits: -0.23 … +0.35 (mean +0.08, 1 run(s) undefined); paper: 0.18 … 0.34
+Share of the readout's budget spent before the first keep step: 70%
+Checker evaluations per run: readout/ablation 3888, HGM 3888 (matched)
+
+Lab 10.04 — named-feature readout coefficients (mean over runs, ranked by |w|):
+  parent_rate              +0.527  (sd 0.533)
+  rules_reordered          -0.071  (sd 0.121)
+  regex_chars_added/100    +0.063  (sd 0.060)
+  rules_added              -0.056  (sd 0.053)
+  rules_removed            -0.051  (sd 0.057)
+  lines_deleted            +0.004  (sd 0.015)
+  lines_added              -0.004  (sd 0.009)
+  flag_changes             -0.002  (sd 0.010)
+  alias_lines_added        +0.002  (sd 0.009)
+
+wall time 2.9s

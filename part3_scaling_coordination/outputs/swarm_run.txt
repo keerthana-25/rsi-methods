@@ -1,0 +1,20 @@
+========================================================================
+Lab 10.11 — swarm evolution (mutation + complementary recombination)
+========================================================================
+held-out solve rate over 10 seeds, 5 agents, 10 cycles (root 12.7%)
+  SwarmRSI-style: guided mutation + component recombination       35.8 ±  9.5   final diversity 0.19   evals 65
+  guided mutation only (no recombination)                         21.2 ±  3.9   final diversity 0.57   evals 65
+  guided mutation + whole-program crossover (by overall score)    31.4 ±  6.2   final diversity 0.25   evals 65
+  independent random edits (no guidance, no sharing)              32.7 ±  8.4   final diversity 0.58   evals 65
+
+seed 0, full swarm: best dev score / diversity per cycle
+  cycle  1: best dev 10.5%  diversity 0.29
+  cycle  2: best dev 10.5%  diversity 0.37
+  cycle  3: best dev 10.5%  diversity 0.40
+  cycle  4: best dev 10.5%  diversity 0.48
+  cycle  5: best dev 13.5%  diversity 0.53
+  cycle  6: best dev 13.5%  diversity 0.49
+  cycle  7: best dev 13.5%  diversity 0.44
+  cycle  8: best dev 25.5%  diversity 0.31
+  cycle  9: best dev 25.5%  diversity 0.33
+  cycle 10: best dev 25.5%  diversity 0.27

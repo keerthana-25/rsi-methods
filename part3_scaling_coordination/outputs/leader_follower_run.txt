@@ -1,0 +1,16 @@
+========================================================================
+Lab 10.10 — leader-follower coordination with conditional memory
+========================================================================
+seed 0 campaigns:
+  campaign 1: orientation=logfmt  no supported finding (10 unresolved attempts recorded)
+  campaign 2: orientation=ansi    no supported finding (10 unresolved attempts recorded)
+  campaign 3: orientation=json    no supported finding (10 unresolved attempts recorded)
+  campaign 4: orientation=syslog  no supported finding (10 unresolved attempts recorded)
+  campaign 5: orientation=klog    no supported finding (10 unresolved attempts recorded)
+  campaign 6: orientation=java    merged ('rule', 'java_b', 1)
+  edit evaluations used: 62 (independent baseline gets the same number)
+
+held-out solve rate over 10 seeds (root = 12.7%)
+  leader + 2 researchers, shared conditional memory :  20.3 ±  6.2
+  2 independent researchers, no sharing (best of 2) :  21.2 ±  5.2
+  sharing − independent: -0.9 pts (better in 5/10 seeds)
