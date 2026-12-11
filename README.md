@@ -74,15 +74,8 @@ bash run_all.sh                          # ~1 minute on a laptop CPU; writes par
 ```
 Or run any single lab with the command in its part README. All randomness is seeded.
 
-## Videos
-| Part | YouTube |
-|---|---|
-| Part 0: Reading frontier claims | _add link_ |
-| Part 1: Budget RSI | _add link_ |
-| Part 2: SO-RSI | _add link_ |
-| Part 3: Scaling & coordination | _add link_ |
-| Part 4: Adaptive workflows / Self-HPO | _add link_ |
-| Part 5: Environments & metrics | _add link_ |
+## Video Walkthrough
+Link: https://drive.google.com/file/d/1M3J-wMQ68aWq3wBv_sJ91m5nUHo2_w3e/view?usp=sharing
 
 ## Sources
 - Course map: https://github.com/dlmastery/simple-coding-harness/blob/main/rsi/COURSE-MAP.md
